@@ -1,0 +1,890 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000         
+    2 00000000         
+    3 00000000                 AREA             |.text|,CODE,READONLY
+    4 00000000         
+    5 00000000         modmul  PROC
+    6 00000000                 EXPORT           modmul
+    7 00000000 E92D 5FF0       PUSH             {R4-R12,LR} ;
+    8 00000004 B08A            SUB              SP,40       ;
+    9 00000006 E893 0FF0       LDMIA            R3,{R4-R11} ;
+   10 0000000A E88D 0FF6       STMIA            SP,{R4-R11,R1-R2} ;
+   11 0000000E         
+   12 0000000E E890 0FF0       LDMIA            R0,{R4-R11} ;
+   13 00000012 680A            LDR              R2,[R1]     ;
+   14 00000014         PA11
+   15 00000014 FBA4 3C02       UMULL            R3,R12,R4,R2 ;
+   16 00000018 EA84 0404       EOR              R4,R4       ;
+   17 0000001C FBE5 C402       UMLAL            R12,R4,R5,R2 ;
+   18 00000020 EA85 0505       EOR              R5,R5       ;
+   19 00000024 FBE6 4502       UMLAL            R4,R5,R6,R2 ;
+   20 00000028 EA86 0606       EOR              R6,R6       ;
+   21 0000002C FBE7 5602       UMLAL            R5,R6,R7,R2 ;
+   22 00000030 EA87 0707       EOR              R7,R7       ;
+   23 00000034 FBE8 6702       UMLAL            R6,R7,R8,R2 ;
+   24 00000038 EA88 0808       EOR              R8,R8       ;
+   25 0000003C FBE9 7802       UMLAL            R7,R8,R9,R2 ;
+   26 00000040 EA89 0909       EOR              R9,R9       ;
+   27 00000044 FBEA 8902       UMLAL            R8,R9,R10,R2 ;
+   28 00000048 EA8A 0A0A       EOR              R10,R10     ;
+   29 0000004C FBEB 9A02       UMLAL            R9,R10,R11,R2 ;
+   30 00000050         PA12
+   31 00000050 9A02            LDR              R2,[SP,#0x8] ;
+   32 00000052 469E            MOV              LR,R3       ;
+   33 00000054 EA8B 0B0B       EOR              R11,R11     ;
+   34 00000058 FBEE 3B02       UMLAL            R3,R11,LR,R2 ;
+   35 0000005C EB1C 0C0B       ADDS             R12,R11     ;
+   36 00000060 EB43 0B03       ADC              R11,R3,R3   ;
+   37 00000064 9A03            LDR              R2,[SP,#0xC] ;
+   38 00000066 FBEE CB02       UMLAL            R12,R11,LR,R2 ;
+   39 0000006A EB14 040B       ADDS             R4,R11      ;
+   40 0000006E EB43 0B03       ADC              R11,R3,R3   ;
+   41 00000072 9A04            LDR              R2,[SP,#0x10] ;
+   42 00000074 FBEE 4B02       UMLAL            R4,R11,LR,R2 ;
+   43 00000078 EB15 050B       ADDS             R5,R11      ;
+   44 0000007C EB43 0B03       ADC              R11,R3,R3   ;
+   45 00000080 9A05            LDR              R2,[SP,#0x14] ;
+   46 00000082 FBEE 5B02       UMLAL            R5,R11,LR,R2 ;
+   47 00000086 EB16 060B       ADDS             R6,R11      ;
+   48 0000008A EB43 0B03       ADC              R11,R3,R3   ;
+   49 0000008E 9A06            LDR              R2,[SP,#0x18] ;
+   50 00000090 FBEE 6B02       UMLAL            R6,R11,LR,R2 ;
+   51 00000094 EB17 070B       ADDS             R7,R11      ;
+   52 00000098 EB43 0B03       ADC              R11,R3,R3   ;
+   53 0000009C 9A07            LDR              R2,[SP,#0x1C] ;
+   54 0000009E FBEE 7B02       UMLAL            R7,R11,LR,R2 ;
+   55 000000A2 EB18 080B       ADDS             R8,R11      ;
+   56 000000A6 EB43 0B03       ADC              R11,R3,R3   ;
+   57 000000AA 9A08            LDR              R2,[SP,#0x20] ;
+   58 000000AC FBEE 8B02       UMLAL            R8,R11,LR,R2 ;
+   59 000000B0 EB19 090B       ADDS             R9,R11      ;
+
+
+
+ARM Macro Assembler    Page 2 
+
+
+   60 000000B4 EB43 0B03       ADC              R11,R3,R3   ;
+   61 000000B8 9A09            LDR              R2,[SP,#0x24] ;
+   62 000000BA FBEE 9B02       UMLAL            R9,R11,LR,R2 ;
+   63 000000BE EB1A 0A0B       ADDS             R10,R11     ;
+   64 000000C2 EB43 0B03       ADC              R11,R3,R3   ;
+   65 000000C6         PA21
+   66 000000C6 684A            LDR              R2,[R1,#0x4] ;
+   67 000000C8 EA81 0101       EOR              R1,R1       ;
+   68 000000CC F8D0 E000       LDR              LR,[R0]     ;
+   69 000000D0 FBEE C302       UMLAL            R12,R3,LR,R2 ;
+   70 000000D4 F8D0 E004       LDR              LR,[R0,#0x4] ;
+   71 000000D8 18E4            ADDS             R4,R3       ;
+   72 000000DA EB41 0301       ADC              R3,R1,R1    ;
+   73 000000DE FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+   74 000000E2 F8D0 E008       LDR              LR,[R0,#0x8] ;
+   75 000000E6 18ED            ADDS             R5,R3       ;
+   76 000000E8 EB41 0301       ADC              R3,R1,R1    ;
+   77 000000EC FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+   78 000000F0 F8D0 E00C       LDR              LR,[R0,#0xC] ;
+   79 000000F4 18F6            ADDS             R6,R3       ;
+   80 000000F6 EB41 0301       ADC              R3,R1,R1    ;
+   81 000000FA FBEE 6302       UMLAL            R6,R3,LR,R2 ;   
+   82 000000FE F8D0 E010       LDR              LR,[R0,#0x10] ;
+   83 00000102 18FF            ADDS             R7,R3       ;
+   84 00000104 EB41 0301       ADC              R3,R1,R1    ;
+   85 00000108 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+   86 0000010C F8D0 E014       LDR              LR,[R0,#0x14] ;
+   87 00000110 EB18 0803       ADDS             R8,R3       ;
+   88 00000114 EB41 0301       ADC              R3,R1,R1    ;
+   89 00000118 FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+   90 0000011C F8D0 E018       LDR              LR,[R0,#0x18] ;
+   91 00000120 EB19 0903       ADDS             R9,R3       ;
+   92 00000124 EB41 0301       ADC              R3,R1,R1    ;
+   93 00000128 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+   94 0000012C F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+   95 00000130 EB1A 0A03       ADDS             R10,R3      ;
+   96 00000134 EB41 0301       ADC              R3,R1,R1    ;
+   97 00000138 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+   98 0000013C EB1B 0B03       ADDS             R11,R3      ;
+   99 00000140 EB41 0101       ADC              R1,R1       ;
+  100 00000144         PA22
+  101 00000144 EA83 0303       EOR              R3,R3       ;
+  102 00000148 46E6            MOV              LR,R12      ;
+  103 0000014A 9A02            LDR              R2,[SP,#0x8] ;
+  104 0000014C FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  105 00000150 18E4            ADDS             R4,R3       ;
+  106 00000152 EB4C 030C       ADC              R3,R12,R12  ;
+  107 00000156 9A03            LDR              R2,[SP,#0xC] ;
+  108 00000158 FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  109 0000015C 18ED            ADDS             R5,R3       ;
+  110 0000015E EB4C 030C       ADC              R3,R12,R12  ;   
+  111 00000162 9A04            LDR              R2,[SP,#0x10] ;
+  112 00000164 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  113 00000168 18F6            ADDS             R6,R3       ;
+  114 0000016A EB4C 030C       ADC              R3,R12,R12  ;
+  115 0000016E 9A05            LDR              R2,[SP,#0x14] ;
+  116 00000170 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  117 00000174 18FF            ADDS             R7,R3       ;
+  118 00000176 EB4C 030C       ADC              R3,R12,R12  ;
+
+
+
+ARM Macro Assembler    Page 3 
+
+
+  119 0000017A 9A06            LDR              R2,[SP,#0x18] ;
+  120 0000017C FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  121 00000180 EB18 0803       ADDS             R8,R3       ;
+  122 00000184 EB4C 030C       ADC              R3,R12,R12  ;
+  123 00000188 9A07            LDR              R2,[SP,#0x1C] ;
+  124 0000018A FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  125 0000018E EB19 0903       ADDS             R9,R3       ;
+  126 00000192 EB4C 030C       ADC              R3,R12,R12  ;
+  127 00000196 9A08            LDR              R2,[SP,#0x20] ;
+  128 00000198 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  129 0000019C EB1A 0A03       ADDS             R10,R3      ;
+  130 000001A0 EB4C 030C       ADC              R3,R12,R12  ;
+  131 000001A4 9A09            LDR              R2,[SP,#0x24] ;
+  132 000001A6 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  133 000001AA EB1B 0B03       ADDS             R11,R3      ;
+  134 000001AE EB4C 0C01       ADC              R12,R1      ;
+  135 000001B2         PA31
+  136 000001B2 9900            LDR              R1,[SP]     ;
+  137 000001B4 688A            LDR              R2,[R1,#0x8] ;
+  138 000001B6 EA81 0101       EOR              R1,R1       ;
+  139 000001BA EA83 0303       EOR              R3,R3       ;
+  140 000001BE F8D0 E000       LDR              LR,[R0]     ;
+  141 000001C2 FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  142 000001C6 F8D0 E004       LDR              LR,[R0,#0x4] ;
+  143 000001CA 18ED            ADDS             R5,R3       ;
+  144 000001CC EB41 0301       ADC              R3,R1,R1    ;
+  145 000001D0 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  146 000001D4 F8D0 E008       LDR              LR,[R0,#0x8] ;
+  147 000001D8 18F6            ADDS             R6,R3       ;
+  148 000001DA EB41 0301       ADC              R3,R1,R1    ;
+  149 000001DE FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  150 000001E2 F8D0 E00C       LDR              LR,[R0,#0xC] ;
+  151 000001E6 18FF            ADDS             R7,R3       ;
+  152 000001E8 EB41 0301       ADC              R3,R1,R1    ;
+  153 000001EC FBEE 7302       UMLAL            R7,R3,LR,R2 ;   
+  154 000001F0 F8D0 E010       LDR              LR,[R0,#0x10] ;
+  155 000001F4 EB18 0803       ADDS             R8,R3       ;
+  156 000001F8 EB41 0301       ADC              R3,R1,R1    ;
+  157 000001FC FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  158 00000200 F8D0 E014       LDR              LR,[R0,#0x14] ;
+  159 00000204 EB19 0903       ADDS             R9,R3       ;
+  160 00000208 EB41 0301       ADC              R3,R1,R1    ;
+  161 0000020C FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  162 00000210 F8D0 E018       LDR              LR,[R0,#0x18] ;
+  163 00000214 EB1A 0A03       ADDS             R10,R3      ;
+  164 00000218 EB41 0301       ADC              R3,R1,R1    ;
+  165 0000021C FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  166 00000220 F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+  167 00000224 EB1B 0B03       ADDS             R11,R3      ;
+  168 00000228 EB41 0301       ADC              R3,R1,R1    ;
+  169 0000022C FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  170 00000230 EB1C 0C03       ADDS             R12,R3      ;
+  171 00000234 EB41 0101       ADC              R1,R1       ;
+  172 00000238         PA32
+  173 00000238 EA83 0303       EOR              R3,R3       ;
+  174 0000023C 46A6            MOV              LR,R4       ;
+  175 0000023E 9A02            LDR              R2,[SP,#0x8] ;
+  176 00000240 FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  177 00000244 18ED            ADDS             R5,R3       ;
+
+
+
+ARM Macro Assembler    Page 4 
+
+
+  178 00000246 EB44 0304       ADC              R3,R4,R4    ;
+  179 0000024A 9A03            LDR              R2,[SP,#0xC] ;
+  180 0000024C FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  181 00000250 18F6            ADDS             R6,R3       ;
+  182 00000252 EB44 0304       ADC              R3,R4,R4    ;   
+  183 00000256 9A04            LDR              R2,[SP,#0x10] ;
+  184 00000258 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  185 0000025C 18FF            ADDS             R7,R3       ;
+  186 0000025E EB44 0304       ADC              R3,R4,R4    ;
+  187 00000262 9A05            LDR              R2,[SP,#0x14] ;
+  188 00000264 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  189 00000268 EB18 0803       ADDS             R8,R3       ;
+  190 0000026C EB44 0304       ADC              R3,R4,R4    ;
+  191 00000270 9A06            LDR              R2,[SP,#0x18] ;
+  192 00000272 FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  193 00000276 EB19 0903       ADDS             R9,R3       ;
+  194 0000027A EB44 0304       ADC              R3,R4,R4    ;
+  195 0000027E 9A07            LDR              R2,[SP,#0x1C] ;
+  196 00000280 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  197 00000284 EB1A 0A03       ADDS             R10,R3      ;
+  198 00000288 EB44 0304       ADC              R3,R4,R4    ;
+  199 0000028C 9A08            LDR              R2,[SP,#0x20] ;
+  200 0000028E FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  201 00000292 EB1B 0B03       ADDS             R11,R3      ;
+  202 00000296 EB44 0304       ADC              R3,R4,R4    ;
+  203 0000029A 9A09            LDR              R2,[SP,#0x24] ;
+  204 0000029C FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  205 000002A0 EB1C 0C03       ADDS             R12,R3      ;
+  206 000002A4 EB44 0401       ADC              R4,R1       ;   
+  207 000002A8         PA41
+  208 000002A8 9900            LDR              R1,[SP]     ;
+  209 000002AA 68CA            LDR              R2,[R1,#0xC] ;
+  210 000002AC EA81 0101       EOR              R1,R1       ;
+  211 000002B0 EA83 0303       EOR              R3,R3       ;
+  212 000002B4 F8D0 E000       LDR              LR,[R0]     ;
+  213 000002B8 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  214 000002BC F8D0 E004       LDR              LR,[R0,#0x4] ;
+  215 000002C0 18F6            ADDS             R6,R3       ;
+  216 000002C2 EB41 0301       ADC              R3,R1,R1    ;
+  217 000002C6 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  218 000002CA F8D0 E008       LDR              LR,[R0,#0x8] ;
+  219 000002CE 18FF            ADDS             R7,R3       ;
+  220 000002D0 EB41 0301       ADC              R3,R1,R1    ;
+  221 000002D4 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  222 000002D8 F8D0 E00C       LDR              LR,[R0,#0xC] ;
+  223 000002DC EB18 0803       ADDS             R8,R3       ;
+  224 000002E0 EB41 0301       ADC              R3,R1,R1    ;
+  225 000002E4 FBEE 8302       UMLAL            R8,R3,LR,R2 ;   
+  226 000002E8 F8D0 E010       LDR              LR,[R0,#0x10] ;
+  227 000002EC EB19 0903       ADDS             R9,R3       ;
+  228 000002F0 EB41 0301       ADC              R3,R1,R1    ;
+  229 000002F4 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  230 000002F8 F8D0 E014       LDR              LR,[R0,#0x14] ;
+  231 000002FC EB1A 0A03       ADDS             R10,R3      ;
+  232 00000300 EB41 0301       ADC              R3,R1,R1    ;
+  233 00000304 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  234 00000308 F8D0 E018       LDR              LR,[R0,#0x18] ;
+  235 0000030C EB1B 0B03       ADDS             R11,R3      ;
+  236 00000310 EB41 0301       ADC              R3,R1,R1    ;
+
+
+
+ARM Macro Assembler    Page 5 
+
+
+  237 00000314 FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  238 00000318 F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+  239 0000031C EB1C 0C03       ADDS             R12,R3      ;
+  240 00000320 EB41 0301       ADC              R3,R1,R1    ;
+  241 00000324 FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  242 00000328 18E4            ADDS             R4,R3       ;
+  243 0000032A EB41 0101       ADC              R1,R1       ;
+  244 0000032E         PA42
+  245 0000032E EA83 0303       EOR              R3,R3       ;
+  246 00000332 46AE            MOV              LR,R5       ;
+  247 00000334 9A02            LDR              R2,[SP,#0x8] ;
+  248 00000336 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  249 0000033A 18F6            ADDS             R6,R3       ;
+  250 0000033C EB45 0305       ADC              R3,R5,R5    ;
+  251 00000340 9A03            LDR              R2,[SP,#0xC] ;
+  252 00000342 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  253 00000346 18FF            ADDS             R7,R3       ;
+  254 00000348 EB45 0305       ADC              R3,R5,R5    ;   
+  255 0000034C 9A04            LDR              R2,[SP,#0x10] ;
+  256 0000034E FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  257 00000352 EB18 0803       ADDS             R8,R3       ;
+  258 00000356 EB45 0305       ADC              R3,R5,R5    ;
+  259 0000035A 9A05            LDR              R2,[SP,#0x14] ;
+  260 0000035C FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  261 00000360 EB19 0903       ADDS             R9,R3       ;
+  262 00000364 EB45 0305       ADC              R3,R5,R5    ;
+  263 00000368 9A06            LDR              R2,[SP,#0x18] ;
+  264 0000036A FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  265 0000036E EB1A 0A03       ADDS             R10,R3      ;
+  266 00000372 EB45 0305       ADC              R3,R5,R5    ;
+  267 00000376 9A07            LDR              R2,[SP,#0x1C] ;
+  268 00000378 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  269 0000037C EB1B 0B03       ADDS             R11,R3      ;
+  270 00000380 EB45 0305       ADC              R3,R5,R5    ;
+  271 00000384 9A08            LDR              R2,[SP,#0x20] ;
+  272 00000386 FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  273 0000038A EB1C 0C03       ADDS             R12,R3      ;
+  274 0000038E EB45 0305       ADC              R3,R5,R5    ;
+  275 00000392 9A09            LDR              R2,[SP,#0x24] ;
+  276 00000394 FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  277 00000398 18E4            ADDS             R4,R3       ;
+  278 0000039A EB45 0501       ADC              R5,R1       ; 
+  279 0000039E         PA51
+  280 0000039E 9900            LDR              R1,[SP]     ;
+  281 000003A0 690A            LDR              R2,[R1,#0x10] ;
+  282 000003A2 EA81 0101       EOR              R1,R1       ;
+  283 000003A6 EA83 0303       EOR              R3,R3       ;
+  284 000003AA F8D0 E000       LDR              LR,[R0]     ;
+  285 000003AE FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  286 000003B2 F8D0 E004       LDR              LR,[R0,#0x4] ;
+  287 000003B6 18FF            ADDS             R7,R3       ;
+  288 000003B8 EB41 0301       ADC              R3,R1,R1    ;
+  289 000003BC FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  290 000003C0 F8D0 E008       LDR              LR,[R0,#0x8] ;
+  291 000003C4 EB18 0803       ADDS             R8,R3       ;
+  292 000003C8 EB41 0301       ADC              R3,R1,R1    ;
+  293 000003CC FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  294 000003D0 F8D0 E00C       LDR              LR,[R0,#0xC] ;
+  295 000003D4 EB19 0903       ADDS             R9,R3       ;
+
+
+
+ARM Macro Assembler    Page 6 
+
+
+  296 000003D8 EB41 0301       ADC              R3,R1,R1    ;
+  297 000003DC FBEE 9302       UMLAL            R9,R3,LR,R2 ;   
+  298 000003E0 F8D0 E010       LDR              LR,[R0,#0x10] ;
+  299 000003E4 EB1A 0A03       ADDS             R10,R3      ;
+  300 000003E8 EB41 0301       ADC              R3,R1,R1    ;
+  301 000003EC FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  302 000003F0 F8D0 E014       LDR              LR,[R0,#0x14] ;
+  303 000003F4 EB1B 0B03       ADDS             R11,R3      ;
+  304 000003F8 EB41 0301       ADC              R3,R1,R1    ;
+  305 000003FC FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  306 00000400 F8D0 E018       LDR              LR,[R0,#0x18] ;
+  307 00000404 EB1C 0C03       ADDS             R12,R3      ;
+  308 00000408 EB41 0301       ADC              R3,R1,R1    ;
+  309 0000040C FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  310 00000410 F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+  311 00000414 18E4            ADDS             R4,R3       ;
+  312 00000416 EB41 0301       ADC              R3,R1,R1    ;
+  313 0000041A FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  314 0000041E 18ED            ADDS             R5,R3       ;
+  315 00000420 EB41 0101       ADC              R1,R1       ;
+  316 00000424         PA52
+  317 00000424 EA83 0303       EOR              R3,R3       ;
+  318 00000428 46B6            MOV              LR,R6       ;
+  319 0000042A 9A02            LDR              R2,[SP,#0x8] ;
+  320 0000042C FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  321 00000430 18FF            ADDS             R7,R3       ;
+  322 00000432 EB46 0306       ADC              R3,R6,R6    ;
+  323 00000436 9A03            LDR              R2,[SP,#0xC] ;
+  324 00000438 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  325 0000043C EB18 0803       ADDS             R8,R3       ;
+  326 00000440 EB46 0306       ADC              R3,R6,R6    ;   
+  327 00000444 9A04            LDR              R2,[SP,#0x10] ;
+  328 00000446 FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  329 0000044A EB19 0903       ADDS             R9,R3       ;
+  330 0000044E EB46 0306       ADC              R3,R6,R6    ;
+  331 00000452 9A05            LDR              R2,[SP,#0x14] ;
+  332 00000454 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  333 00000458 EB1A 0A03       ADDS             R10,R3      ;
+  334 0000045C EB46 0306       ADC              R3,R6,R6    ;
+  335 00000460 9A06            LDR              R2,[SP,#0x18] ;
+  336 00000462 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  337 00000466 EB1B 0B03       ADDS             R11,R3      ;
+  338 0000046A EB46 0306       ADC              R3,R6,R6    ;
+  339 0000046E 9A07            LDR              R2,[SP,#0x1C] ;
+  340 00000470 FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  341 00000474 EB1C 0C03       ADDS             R12,R3      ;
+  342 00000478 EB46 0306       ADC              R3,R6,R6    ;
+  343 0000047C 9A08            LDR              R2,[SP,#0x20] ;
+  344 0000047E FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  345 00000482 18E4            ADDS             R4,R3       ;
+  346 00000484 EB46 0306       ADC              R3,R6,R6    ;
+  347 00000488 9A09            LDR              R2,[SP,#0x24] ;
+  348 0000048A FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  349 0000048E 18ED            ADDS             R5,R3       ;
+  350 00000490 EB46 0601       ADC              R6,R1       ;    
+  351 00000494         PA61
+  352 00000494 9900            LDR              R1,[SP]     ;
+  353 00000496 694A            LDR              R2,[R1,#0x14] ;
+  354 00000498 EA81 0101       EOR              R1,R1       ;
+
+
+
+ARM Macro Assembler    Page 7 
+
+
+  355 0000049C EA83 0303       EOR              R3,R3       ;
+  356 000004A0 F8D0 E000       LDR              LR,[R0]     ;
+  357 000004A4 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  358 000004A8 F8D0 E004       LDR              LR,[R0,#0x4] ;
+  359 000004AC EB18 0803       ADDS             R8,R3       ;
+  360 000004B0 EB41 0301       ADC              R3,R1,R1    ;
+  361 000004B4 FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  362 000004B8 F8D0 E008       LDR              LR,[R0,#0x8] ;
+  363 000004BC EB19 0903       ADDS             R9,R3       ;
+  364 000004C0 EB41 0301       ADC              R3,R1,R1    ;
+  365 000004C4 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  366 000004C8 F8D0 E00C       LDR              LR,[R0,#0xC] ;
+  367 000004CC EB1A 0A03       ADDS             R10,R3      ;
+  368 000004D0 EB41 0301       ADC              R3,R1,R1    ;
+  369 000004D4 FBEE A302       UMLAL            R10,R3,LR,R2 ;   
+  370 000004D8 F8D0 E010       LDR              LR,[R0,#0x10] ;
+  371 000004DC EB1B 0B03       ADDS             R11,R3      ;
+  372 000004E0 EB41 0301       ADC              R3,R1,R1    ;
+  373 000004E4 FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  374 000004E8 F8D0 E014       LDR              LR,[R0,#0x14] ;
+  375 000004EC EB1C 0C03       ADDS             R12,R3      ;
+  376 000004F0 EB41 0301       ADC              R3,R1,R1    ;
+  377 000004F4 FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  378 000004F8 F8D0 E018       LDR              LR,[R0,#0x18] ;
+  379 000004FC 18E4            ADDS             R4,R3       ;
+  380 000004FE EB41 0301       ADC              R3,R1,R1    ;
+  381 00000502 FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  382 00000506 F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+  383 0000050A 18ED            ADDS             R5,R3       ;
+  384 0000050C EB41 0301       ADC              R3,R1,R1    ;
+  385 00000510 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  386 00000514 18F6            ADDS             R6,R3       ;
+  387 00000516 EB41 0101       ADC              R1,R1       ;
+  388 0000051A         PA62
+  389 0000051A EA83 0303       EOR              R3,R3       ;
+  390 0000051E 46BE            MOV              LR,R7       ;
+  391 00000520 9A02            LDR              R2,[SP,#0x8] ;
+  392 00000522 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  393 00000526 EB18 0803       ADDS             R8,R3       ;
+  394 0000052A EB47 0307       ADC              R3,R7,R7    ;
+  395 0000052E 9A03            LDR              R2,[SP,#0xC] ;
+  396 00000530 FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  397 00000534 EB19 0903       ADDS             R9,R3       ;
+  398 00000538 EB47 0307       ADC              R3,R7,R7    ;   
+  399 0000053C 9A04            LDR              R2,[SP,#0x10] ;
+  400 0000053E FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  401 00000542 EB1A 0A03       ADDS             R10,R3      ;
+  402 00000546 EB47 0307       ADC              R3,R7,R7    ;
+  403 0000054A 9A05            LDR              R2,[SP,#0x14] ;
+  404 0000054C FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  405 00000550 EB1B 0B03       ADDS             R11,R3      ;
+  406 00000554 EB47 0307       ADC              R3,R7,R7    ;
+  407 00000558 9A06            LDR              R2,[SP,#0x18] ;
+  408 0000055A FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  409 0000055E EB1C 0C03       ADDS             R12,R3      ;
+  410 00000562 EB47 0307       ADC              R3,R7,R7    ;
+  411 00000566 9A07            LDR              R2,[SP,#0x1C] ;
+  412 00000568 FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  413 0000056C 18E4            ADDS             R4,R3       ;
+
+
+
+ARM Macro Assembler    Page 8 
+
+
+  414 0000056E EB47 0307       ADC              R3,R7,R7    ;
+  415 00000572 9A08            LDR              R2,[SP,#0x20] ;
+  416 00000574 FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  417 00000578 18ED            ADDS             R5,R3       ;
+  418 0000057A EB47 0307       ADC              R3,R7,R7    ;
+  419 0000057E 9A09            LDR              R2,[SP,#0x24] ;
+  420 00000580 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  421 00000584 18F6            ADDS             R6,R3       ;
+  422 00000586 EB47 0701       ADC              R7,R1       ;   
+  423 0000058A         PA71
+  424 0000058A 9900            LDR              R1,[SP]     ;
+  425 0000058C 698A            LDR              R2,[R1,#0x18] ;
+  426 0000058E EA81 0101       EOR              R1,R1       ;
+  427 00000592 EA83 0303       EOR              R3,R3       ;
+  428 00000596 F8D0 E000       LDR              LR,[R0]     ;
+  429 0000059A FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  430 0000059E F8D0 E004       LDR              LR,[R0,#0x4] ;
+  431 000005A2 EB19 0903       ADDS             R9,R3       ;
+  432 000005A6 EB41 0301       ADC              R3,R1,R1    ;
+  433 000005AA FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  434 000005AE F8D0 E008       LDR              LR,[R0,#0x8] ;
+  435 000005B2 EB1A 0A03       ADDS             R10,R3      ;
+  436 000005B6 EB41 0301       ADC              R3,R1,R1    ;
+  437 000005BA FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  438 000005BE F8D0 E00C       LDR              LR,[R0,#0xC] ;
+  439 000005C2 EB1B 0B03       ADDS             R11,R3      ;
+  440 000005C6 EB41 0301       ADC              R3,R1,R1    ;
+  441 000005CA FBEE B302       UMLAL            R11,R3,LR,R2 ;   
+  442 000005CE F8D0 E010       LDR              LR,[R0,#0x10] ;
+  443 000005D2 EB1C 0C03       ADDS             R12,R3      ;
+  444 000005D6 EB41 0301       ADC              R3,R1,R1    ;
+  445 000005DA FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  446 000005DE F8D0 E014       LDR              LR,[R0,#0x14] ;
+  447 000005E2 18E4            ADDS             R4,R3       ;
+  448 000005E4 EB41 0301       ADC              R3,R1,R1    ;
+  449 000005E8 FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  450 000005EC F8D0 E018       LDR              LR,[R0,#0x18] ;
+  451 000005F0 18ED            ADDS             R5,R3       ;
+  452 000005F2 EB41 0301       ADC              R3,R1,R1    ;
+  453 000005F6 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  454 000005FA F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+  455 000005FE 18F6            ADDS             R6,R3       ;
+  456 00000600 EB41 0301       ADC              R3,R1,R1    ;
+  457 00000604 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  458 00000608 18FF            ADDS             R7,R3       ;
+  459 0000060A EB41 0101       ADC              R1,R1       ;
+  460 0000060E         PA72
+  461 0000060E EA83 0303       EOR              R3,R3       ;
+  462 00000612 46C6            MOV              LR,R8       ;
+  463 00000614 9A02            LDR              R2,[SP,#0x8] ;
+  464 00000616 FBEE 8302       UMLAL            R8,R3,LR,R2 ;
+  465 0000061A EB19 0903       ADDS             R9,R3       ;
+  466 0000061E EB48 0308       ADC              R3,R8,R8    ;
+  467 00000622 9A03            LDR              R2,[SP,#0xC] ;
+  468 00000624 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  469 00000628 EB1A 0A03       ADDS             R10,R3      ;
+  470 0000062C EB48 0308       ADC              R3,R8,R8    ;   
+  471 00000630 9A04            LDR              R2,[SP,#0x10] ;
+  472 00000632 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+
+
+
+ARM Macro Assembler    Page 9 
+
+
+  473 00000636 EB1B 0B03       ADDS             R11,R3      ;
+  474 0000063A EB48 0308       ADC              R3,R8,R8    ;
+  475 0000063E 9A05            LDR              R2,[SP,#0x14] ;
+  476 00000640 FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  477 00000644 EB1C 0C03       ADDS             R12,R3      ;
+  478 00000648 EB48 0308       ADC              R3,R8,R8    ;
+  479 0000064C 9A06            LDR              R2,[SP,#0x18] ;
+  480 0000064E FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  481 00000652 18E4            ADDS             R4,R3       ;
+  482 00000654 EB48 0308       ADC              R3,R8,R8    ;
+  483 00000658 9A07            LDR              R2,[SP,#0x1C] ;
+  484 0000065A FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  485 0000065E 18ED            ADDS             R5,R3       ;
+  486 00000660 EB48 0308       ADC              R3,R8,R8    ;
+  487 00000664 9A08            LDR              R2,[SP,#0x20] ;
+  488 00000666 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  489 0000066A 18F6            ADDS             R6,R3       ;
+  490 0000066C EB48 0308       ADC              R3,R8,R8    ;
+  491 00000670 9A09            LDR              R2,[SP,#0x24] ;
+  492 00000672 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  493 00000676 18FF            ADDS             R7,R3       ;
+  494 00000678 EB48 0801       ADC              R8,R1       ;
+  495 0000067C         PA81
+  496 0000067C 9900            LDR              R1,[SP]     ;
+  497 0000067E 69CA            LDR              R2,[R1,#0x1C] ;
+  498 00000680 EA81 0101       EOR              R1,R1       ;
+  499 00000684 EA83 0303       EOR              R3,R3       ;
+  500 00000688 F8D0 E000       LDR              LR,[R0]     ;
+  501 0000068C FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  502 00000690 F8D0 E004       LDR              LR,[R0,#0x4] ;
+  503 00000694 EB1A 0A03       ADDS             R10,R3      ;
+  504 00000698 EB41 0301       ADC              R3,R1,R1    ;
+  505 0000069C FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  506 000006A0 F8D0 E008       LDR              LR,[R0,#0x8] ;
+  507 000006A4 EB1B 0B03       ADDS             R11,R3      ;
+  508 000006A8 EB41 0301       ADC              R3,R1,R1    ;
+  509 000006AC FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  510 000006B0 F8D0 E00C       LDR              LR,[R0,#0xC] ;
+  511 000006B4 EB1C 0C03       ADDS             R12,R3      ;
+  512 000006B8 EB41 0301       ADC              R3,R1,R1    ;
+  513 000006BC FBEE C302       UMLAL            R12,R3,LR,R2 ;   
+  514 000006C0 F8D0 E010       LDR              LR,[R0,#0x10] ;
+  515 000006C4 18E4            ADDS             R4,R3       ;
+  516 000006C6 EB41 0301       ADC              R3,R1,R1    ;
+  517 000006CA FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  518 000006CE F8D0 E014       LDR              LR,[R0,#0x14] ;
+  519 000006D2 18ED            ADDS             R5,R3       ;
+  520 000006D4 EB41 0301       ADC              R3,R1,R1    ;
+  521 000006D8 FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  522 000006DC F8D0 E018       LDR              LR,[R0,#0x18] ;
+  523 000006E0 18F6            ADDS             R6,R3       ;
+  524 000006E2 EB41 0301       ADC              R3,R1,R1    ;
+  525 000006E6 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  526 000006EA F8D0 E01C       LDR              LR,[R0,#0x1C] ;
+  527 000006EE 18FF            ADDS             R7,R3       ;
+  528 000006F0 EB41 0301       ADC              R3,R1,R1    ;
+  529 000006F4 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  530 000006F8 EB18 0803       ADDS             R8,R3       ;
+  531 000006FC EB41 0101       ADC              R1,R1       ;
+
+
+
+ARM Macro Assembler    Page 10 
+
+
+  532 00000700         PA82
+  533 00000700 EA83 0303       EOR              R3,R3       ;
+  534 00000704 46CE            MOV              LR,R9       ;
+  535 00000706 9A02            LDR              R2,[SP,#0x8] ;
+  536 00000708 FBEE 9302       UMLAL            R9,R3,LR,R2 ;
+  537 0000070C EB1A 0A03       ADDS             R10,R3      ;
+  538 00000710 EB49 0309       ADC              R3,R9,R9    ;
+  539 00000714 9A03            LDR              R2,[SP,#0xC] ;
+  540 00000716 FBEE A302       UMLAL            R10,R3,LR,R2 ;
+  541 0000071A EB1B 0B03       ADDS             R11,R3      ;
+  542 0000071E EB49 0309       ADC              R3,R9,R9    ;   
+  543 00000722 9A04            LDR              R2,[SP,#0x10] ;
+  544 00000724 FBEE B302       UMLAL            R11,R3,LR,R2 ;
+  545 00000728 EB1C 0C03       ADDS             R12,R3      ;
+  546 0000072C EB49 0309       ADC              R3,R9,R9    ;
+  547 00000730 9A05            LDR              R2,[SP,#0x14] ;
+  548 00000732 FBEE C302       UMLAL            R12,R3,LR,R2 ;
+  549 00000736 18E4            ADDS             R4,R3       ;
+  550 00000738 EB49 0309       ADC              R3,R9,R9    ;
+  551 0000073C 9A06            LDR              R2,[SP,#0x18] ;
+  552 0000073E FBEE 4302       UMLAL            R4,R3,LR,R2 ;
+  553 00000742 18ED            ADDS             R5,R3       ;
+  554 00000744 EB49 0309       ADC              R3,R9,R9    ;
+  555 00000748 9A07            LDR              R2,[SP,#0x1C] ;
+  556 0000074A FBEE 5302       UMLAL            R5,R3,LR,R2 ;
+  557 0000074E 18F6            ADDS             R6,R3       ;
+  558 00000750 EB49 0309       ADC              R3,R9,R9    ;
+  559 00000754 9A08            LDR              R2,[SP,#0x20] ;
+  560 00000756 FBEE 6302       UMLAL            R6,R3,LR,R2 ;
+  561 0000075A 18FF            ADDS             R7,R3       ;
+  562 0000075C EB49 0309       ADC              R3,R9,R9    ;
+  563 00000760 9A09            LDR              R2,[SP,#0x24] ;
+  564 00000762 FBEE 7302       UMLAL            R7,R3,LR,R2 ;
+  565 00000766 EB18 0803       ADDS             R8,R3       ;
+  566 0000076A D21E            BCS              PA91        ;
+  567 0000076C         
+  568 0000076C 9B09            LDR              R3,[SP,#0x24] ;
+  569 0000076E 4598            CMP              R8,R3       ;
+  570 00000770 D33B            BCC              PA92        ;
+  571 00000772 D81A            BHI              PA91        ;
+  572 00000774 9B08            LDR              R3,[SP,#0x20] ;
+  573 00000776 429F            CMP              R7,R3       ;
+  574 00000778 D337            BCC              PA92        ;
+  575 0000077A D816            BHI              PA91        ;
+  576 0000077C 9B07            LDR              R3,[SP,#0x1C] ;
+  577 0000077E 429E            CMP              R6,R3       ;
+  578 00000780 D333            BCC              PA92        ;
+  579 00000782 D812            BHI              PA91        ;
+  580 00000784 9B06            LDR              R3,[SP,#0x18] ;
+  581 00000786 429D            CMP              R5,R3       ;
+  582 00000788 D32F            BCC              PA92        ;
+  583 0000078A D80E            BHI              PA91        ;
+  584 0000078C 9B05            LDR              R3,[SP,#0x14] ;
+  585 0000078E 429C            CMP              R4,R3       ;
+  586 00000790 D32B            BCC              PA92        ;
+  587 00000792 D80A            BHI              PA91        ;
+  588 00000794 9B04            LDR              R3,[SP,#0x10] ;
+  589 00000796 459C            CMP              R12,R3      ;
+  590 00000798 D327            BCC              PA92        ;
+
+
+
+ARM Macro Assembler    Page 11 
+
+
+  591 0000079A D806            BHI              PA91        ;
+  592 0000079C 9B03            LDR              R3,[SP,#0xC] ;
+  593 0000079E 459B            CMP              R11,R3      ;
+  594 000007A0 D323            BCC              PA92        ;
+  595 000007A2 D802            BHI              PA91        ;
+  596 000007A4 9B02            LDR              R3,[SP,#0x8] ;
+  597 000007A6 459A            CMP              R10,R3      ;
+  598 000007A8 D31F            BCC              PA92        ;
+  599 000007AA         
+  600 000007AA         PA91
+  601 000007AA F8DD 9008       LDR              R9,[SP,#0x8] ;
+  602 000007AE EBBA 0A09       SUBS             R10,R10,R9  ;
+  603 000007B2 F8DD 900C       LDR              R9,[SP,#0xC] ;
+  604 000007B6 EB7B 0B09       SBCS             R11,R11,R9  ;
+  605 000007BA F8DD 9010       LDR              R9,[SP,#0x10] ;
+  606 000007BE EB7C 0C09       SBCS             R12,R12,R9  ;
+  607 000007C2 F8DD 9014       LDR              R9,[SP,#0x14] ;
+  608 000007C6 EB74 0409       SBCS             R4,R4,R9    ;
+  609 000007CA F8DD 9018       LDR              R9,[SP,#0x18] ;
+  610 000007CE EB75 0509       SBCS             R5,R5,R9    ;
+  611 000007D2 F8DD 901C       LDR              R9,[SP,#0x1C] ;
+  612 000007D6 EB76 0609       SBCS             R6,R6,R9    ;
+  613 000007DA F8DD 9020       LDR              R9,[SP,#0x20] ;
+  614 000007DE EB77 0709       SBCS             R7,R7,R9    ;
+  615 000007E2 F8DD 9024       LDR              R9,[SP,#0x24] ;
+  616 000007E6 EB68 0809       SBC              R8,R8,R9    ;   
+  617 000007EA         PA92
+  618 000007EA 9A01            LDR              R2,[SP,#0x4] ;
+  619 000007EC B00A            ADD              SP,40       ;
+  620 000007EE E8A2 1C00       STMIA            R2!,{R10-R12} ;
+  621 000007F2 E882 01F0       STMIA            R2,{R4-R8}  ;
+  622 000007F6 E8BD 9FF0       POP              {R4-R12,PC} ;
+  623 000007FA                 ENDP
+                       
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
+ork --depend=..\obj\speedmul.d -o..\obj\speedmul.o -IC:\Users\lgq\Desktop\SM2_1
+021\USER\RTE -IC:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\1.0.5\Device\Include -IC:
+\Keil_v5\ARM\CMSIS\Include --predefine="__MICROLIB SETA 1" --predefine="__UVISI
+ON_VERSION SETA 514" --predefine="STM32F10X_HD SETA 1" --list=.\speedmul.lst sp
+eedmul.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 3 in file speedmul.s
+   Uses
+      None
+Comment: .text unused
+PA11 00000014
+
+Symbol: PA11
+   Definitions
+      At line 14 in file speedmul.s
+   Uses
+      None
+Comment: PA11 unused
+PA12 00000050
+
+Symbol: PA12
+   Definitions
+      At line 30 in file speedmul.s
+   Uses
+      None
+Comment: PA12 unused
+PA21 000000C6
+
+Symbol: PA21
+   Definitions
+      At line 65 in file speedmul.s
+   Uses
+      None
+Comment: PA21 unused
+PA22 00000144
+
+Symbol: PA22
+   Definitions
+      At line 100 in file speedmul.s
+   Uses
+      None
+Comment: PA22 unused
+PA31 000001B2
+
+Symbol: PA31
+   Definitions
+      At line 135 in file speedmul.s
+   Uses
+      None
+Comment: PA31 unused
+PA32 00000238
+
+Symbol: PA32
+   Definitions
+      At line 172 in file speedmul.s
+   Uses
+      None
+Comment: PA32 unused
+PA41 000002A8
+
+Symbol: PA41
+
+
+
+ARM Macro Assembler    Page 2 Alphabetic symbol ordering
+Relocatable symbols
+
+   Definitions
+      At line 207 in file speedmul.s
+   Uses
+      None
+Comment: PA41 unused
+PA42 0000032E
+
+Symbol: PA42
+   Definitions
+      At line 244 in file speedmul.s
+   Uses
+      None
+Comment: PA42 unused
+PA51 0000039E
+
+Symbol: PA51
+   Definitions
+      At line 279 in file speedmul.s
+   Uses
+      None
+Comment: PA51 unused
+PA52 00000424
+
+Symbol: PA52
+   Definitions
+      At line 316 in file speedmul.s
+   Uses
+      None
+Comment: PA52 unused
+PA61 00000494
+
+Symbol: PA61
+   Definitions
+      At line 351 in file speedmul.s
+   Uses
+      None
+Comment: PA61 unused
+PA62 0000051A
+
+Symbol: PA62
+   Definitions
+      At line 388 in file speedmul.s
+   Uses
+      None
+Comment: PA62 unused
+PA71 0000058A
+
+Symbol: PA71
+   Definitions
+      At line 423 in file speedmul.s
+   Uses
+      None
+Comment: PA71 unused
+PA72 0000060E
+
+Symbol: PA72
+   Definitions
+      At line 460 in file speedmul.s
+   Uses
+
+
+
+ARM Macro Assembler    Page 3 Alphabetic symbol ordering
+Relocatable symbols
+
+      None
+Comment: PA72 unused
+PA81 0000067C
+
+Symbol: PA81
+   Definitions
+      At line 495 in file speedmul.s
+   Uses
+      None
+Comment: PA81 unused
+PA82 00000700
+
+Symbol: PA82
+   Definitions
+      At line 532 in file speedmul.s
+   Uses
+      None
+Comment: PA82 unused
+PA91 000007AA
+
+Symbol: PA91
+   Definitions
+      At line 600 in file speedmul.s
+   Uses
+      At line 566 in file speedmul.s
+      At line 571 in file speedmul.s
+      At line 575 in file speedmul.s
+      At line 579 in file speedmul.s
+      At line 583 in file speedmul.s
+      At line 587 in file speedmul.s
+      At line 591 in file speedmul.s
+      At line 595 in file speedmul.s
+
+PA92 000007EA
+
+Symbol: PA92
+   Definitions
+      At line 617 in file speedmul.s
+   Uses
+      At line 570 in file speedmul.s
+      At line 574 in file speedmul.s
+      At line 578 in file speedmul.s
+      At line 582 in file speedmul.s
+      At line 586 in file speedmul.s
+      At line 590 in file speedmul.s
+      At line 594 in file speedmul.s
+      At line 598 in file speedmul.s
+
+modmul 00000000
+
+Symbol: modmul
+   Definitions
+      At line 5 in file speedmul.s
+   Uses
+      At line 6 in file speedmul.s
+Comment: modmul used once
+20 symbols
+353 symbols in table
